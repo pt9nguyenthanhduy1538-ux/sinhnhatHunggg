@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Hưng có thích cái nì khom? ✨</title>
+
+    <link rel="stylesheet" href="./sinhnhat.css">
+
+    <script defer src="./sinhnhat.js"></script>
+</head>
+
+<body>
+
+    <!-- Nhạc tự động phát -->
+    <audio id="nhac"
+           src="./nhac.mp3"
+           autoplay
+           loop
+           preload="auto"
+           hidden>
+    </audio>
+
+    <!-- Bầu trời sao -->
+    <div id="sao"></div>
+
+    <!-- Yêu cầu xoay ngang -->
+    <section id="xoay">
+        <div class="may">♥</div>
+
+        <h1>Xoay ngang điện thoại nha!</h1>
+
+        Bật tự động xoay để xem quà nhé.
+    </section>
+
+    <!-- Màn hình mở đầu -->
+    <section id="hoi">
+
+        <div id="tho">
+
+            <svg viewBox="0 0 200 200"
+                 fill="#fffaf3"
+                 stroke="#603d46"
+                 stroke-width="4">
+
+                <path d="M60 125Q25 185 72 181H128Q175 185 140 125"/>
+
+                <path d="M66 68C33 10 79 -5 89 57Q102 54 113 57C120 0 160 17 136 69C176 93 161 141 103 140C39 144 24 95 66 68Z"/>
+
+                <path stroke="#ffabb5"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      d="M70 32L78 55M132 33L125 55M53 111h12M136 111h12"/>
+
+                <circle cx="76" cy="97" r="5" fill="#543139"/>
+                <circle cx="126" cy="97" r="5" fill="#543139"/>
+
+                <path d="M92 105q4 9 9 2q5 7 9-2"
+                      fill="none"/>
+
+                <path d="M100 184C8 134 76 101 100 132C128 101 190 134 100 184Z"
+                      fill="#ff6895"/>
+
+                <ellipse cx="65" cy="147" rx="14" ry="12"/>
+                <ellipse cx="135" cy="147" rx="14" ry="12"/>
+
+            </svg>
+
+        </div>
+
+        <h1 id="cau">Hưng có thích cái nì khom?</h1>
+
+        <button id="co">Có</button>
+
+        <button id="khong">Không</button>
+
+    </section>
+
+    <!-- Ảnh và lời chúc bay lên -->
+    <div id="bay"></div>
+
+    <!-- Chuyển cảnh ảnh nhóm -->
+    <section id="tua" hidden>
+
+        💗
+
+        <h1>ảnh nhóm</h1>
+
+        ✧ ── ✦ ── ✧
+
+    </section>
+
+    <!-- Điều khiển -->
+    <nav hidden>
+
+        <button id="dung"
+                aria-label="Tạm dừng hoặc tiếp tục">
+            Ⅱ
+        </button>
+
+        <button id="lai"
+                aria-label="Xem lại">
+            ↻
+        </button>
+
+    </nav>
+
+    <!-- Phóng to ảnh -->
+    <dialog>
+
+        <img id="lon" alt="Ảnh kỷ niệm">
+
+        <button id="truoc">‹</button>
+
+        <span id="so"></span>
+
+        <button id="sau">›</button>
+
+        <button id="dong">×</button>
+
+    </dialog>
+
+    <!-- Đoạn kết -->
+    <section id="ket" hidden>
+
+        <h1 id="chu"></h1>
+
+        <!-- Thiệp xanh lá -->
+        <article id="thu" hidden>
+
+            <button id="tat">×</button>
+
+            <h2>Thư Gửi Cậu</h2>
+
+            <p id="loi"></p>
+
+            <button id="batngo">đóng</button>
+
+        </article>
+
+        <!-- Trái tim hoa -->
+        <div id="cuoi" hidden>
+
+            <div id="tim"></div>
+
+            <button id="mothu">open</button>
+
+            <button id="xemlai">Xem lại</button>
+
+        </div>
+
+    </section>
+
+    <!-- Hiệu ứng hoa mở đầu -->
+    <div id="hoa"></div>
+
+</body>
+</html>
