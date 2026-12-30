@@ -1,0 +1,603 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    height: 100dvh;
+
+    color: #fff4fc;
+    text-align: center;
+    font: 16px system-ui;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 0%,
+            #271025,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0 80%,
+            #12112b,
+            transparent 55%
+        ),
+        #020207;
+}
+
+/* BẦU TRỜI SAO */
+
+#sao,
+#bay,
+section,
+#hoa {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+#sao,
+#hoa {
+    pointer-events: none;
+}
+
+#sao b {
+    position: absolute;
+    color: white;
+
+    animation: nhay 2s infinite alternate;
+}
+
+@keyframes nhay {
+    from {
+        opacity: 0.14;
+    }
+
+    to {
+        opacity: 1;
+
+        text-shadow:
+            0 0 5px white,
+            0 0 12px #ffc6ef;
+    }
+}
+
+/* MÀN HÌNH MỞ ĐẦU */
+
+section {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+
+    padding: 16px;
+    z-index: 2;
+}
+
+#hoi {
+    display: block;
+    align-content: center;
+}
+
+h1,
+h2,
+.chuc,
+#loi {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+}
+
+h1,
+.chuc {
+    text-shadow:
+        0 0 5px #ffadd7,
+        0 0 15px #ff83bc;
+}
+
+h1 {
+    font-size: clamp(19px, 5.6vh, 33px);
+    margin: 0.45em auto;
+}
+
+/* NÚT BẤM */
+
+button {
+    padding: 12px 24px;
+    margin: 5px;
+
+    border: 1px solid #ceafff80;
+    border-radius: 40px;
+
+    font: bold 16px system-ui;
+
+    background: #211737da;
+    color: white;
+
+    cursor: pointer;
+    transition: 0.25s;
+
+    touch-action: manipulation;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #ff92ce66;
+}
+
+button:active {
+    transform: scale(0.93);
+}
+
+#co {
+    background: linear-gradient(
+        120deg,
+        #ffdae6,
+        #ff86c4
+    );
+
+    color: #521437;
+
+    box-shadow: 0 0 22px #ff81bb69;
+}
+
+/* BÉ THỎ ÔM TIM */
+
+#tho {
+    width: min(46vw, 29vh, 215px);
+
+    aspect-ratio: 1;
+
+    margin: min(5vh, 35px) auto;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    font-size: min(29vw, 20vh);
+
+    filter: drop-shadow(
+        0 0 22px #eb96ff55
+    );
+
+    animation:
+        nhun 3s ease-in-out infinite alternate;
+}
+
+#tho svg {
+    width: 100%;
+}
+
+/* Vòng quỹ đạo */
+
+#tho::before {
+    content: "";
+
+    position: absolute;
+    inset: 25% -35%;
+
+    z-index: -1;
+
+    transform: rotate(-20deg);
+
+    border: 1px solid #ffb6eeaa;
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #9160ff57;
+}
+
+/* Hành tinh nhỏ */
+
+#tho::after {
+    content: "🪐";
+
+    position: absolute;
+    right: -17%;
+    top: 0;
+
+    font-size: min(9vh, 38px);
+}
+
+@keyframes nhun {
+    to {
+        transform:
+            translateY(-10px)
+            rotate(3deg);
+    }
+}
+
+/* XOAY NGANG ĐIỆN THOẠI */
+
+#xoay {
+    display: none;
+}
+
+@media (orientation: portrait) {
+
+    body > :not(#xoay, #sao) {
+        visibility: hidden;
+    }
+
+    #xoay {
+        display: grid;
+        z-index: 20;
+    }
+
+    #xoay h1 {
+        font-size: 6vw;
+    }
+
+}
+
+.may {
+    border: 3px solid white;
+    border-radius: 14px;
+
+    width: 65px;
+    height: 112px;
+
+    display: grid;
+    place-items: center;
+
+    color: #ff8dbc;
+    font-size: 30px;
+
+    margin-bottom: 30px;
+
+    animation: ngang 3s infinite;
+}
+
+@keyframes ngang {
+
+    45%, 75% {
+        transform: rotate(-90deg);
+    }
+
+}
+
+/* HIỆU ỨNG HOA */
+
+#hoa {
+    z-index: 9;
+}
+
+#hoa i,
+#tim i {
+    position: absolute;
+
+    font-style: normal;
+    line-height: 1;
+}
+
+/* ẢNH BAY LÊN */
+
+#bay > * {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    will-change: transform;
+}
+
+.anh,
+.chuc {
+    border: 2px solid var(--m);
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 8px var(--m),
+        0 0 16px var(--m);
+}
+
+.anh {
+    max-width: 20vw;
+    max-height: 41vh;
+
+    object-fit: contain;
+
+    cursor: zoom-in;
+}
+
+/* KHUNG LỜI CHÚC */
+
+.chuc {
+    max-width: 21vw;
+    width: max-content;
+
+    padding: 0.5em 0.7em;
+
+    background: #160d20e8;
+
+    font-size: clamp(
+        11px,
+        min(1.95vw, 3.8vh),
+        21px
+    );
+
+    text-wrap: balance;
+    line-height: 1.55;
+
+    pointer-events: none;
+}
+
+/* ICON PHÁT SÁNG */
+
+.icon {
+    font-size: clamp(
+        18px,
+        5vh,
+        43px
+    );
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(1px 1px white)
+        drop-shadow(-1px -1px white)
+        drop-shadow(0 0 8px #ffa1d7);
+}
+
+/* CHUYỂN CẢNH ẢNH NHÓM */
+
+#tua,
+#ket {
+    background: #06021280;
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+#tua {
+    color: #ffd5eb;
+    font-size: 24px;
+}
+
+#tua h1 {
+    margin: 6px;
+
+    font-size: min(
+        15vw,
+        15vh,
+        100px
+    );
+
+    color: white;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 20px #ff89c5,
+        0 0 45px #c469ff;
+}
+
+/* ĐIỀU KHIỂN */
+
+nav {
+    position: fixed;
+
+    right: 8px;
+    top: 8px;
+
+    z-index: 4;
+}
+
+nav button,
+dialog button {
+    padding: 0;
+
+    width: 38px;
+    height: 38px;
+
+    font-size: 21px;
+}
+
+/* XEM ẢNH PHÓNG TO */
+
+dialog {
+    background: transparent;
+
+    color: white;
+
+    border: none;
+    padding: 0;
+
+    max-width: 98vw;
+}
+
+dialog::backdrop {
+    background: #03020be8;
+
+    backdrop-filter: blur(8px);
+}
+
+#lon {
+    display: block;
+
+    max-width: 92vw;
+    max-height: 70dvh;
+
+    margin: 0 auto 12px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 0 25px #ffade855;
+
+    touch-action: pan-y;
+}
+
+/* CHỮ CUỐI VIDEO */
+
+#chu {
+    font-size: min(14vw, 18vh);
+
+    white-space: nowrap;
+}
+
+#chu.vang {
+    color: #fff5d8;
+
+    font-size: 29vh;
+
+    text-shadow: 0 0 30px #ffc682;
+}
+
+#chu.xanh {
+    color: #f8ffed;
+
+    font-size: min(8vw, 15vh);
+
+    text-shadow: 0 0 22px #70ffac;
+}
+
+/* THIỆP XANH LÁ */
+
+#thu {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(78vw, 138vh, 835px);
+    height: min(82vh, 621px);
+
+    padding: 3vh min(5.75vw, 9.7vh);
+
+    color: #184d34;
+
+    background: #f5fff3;
+
+    border: 2px solid #60ad7d;
+    border-radius: 2.7vh;
+
+    box-shadow:
+        0 0 0 4px #d8ffdc,
+        0 0 0 8px #76d19c60,
+        0 0 62px #5bf7a638;
+}
+
+#thu::before,
+#thu::after {
+    content: "🌿🤍🌿";
+
+    position: absolute;
+
+    font-size: 5vh;
+
+    left: -4%;
+    top: -5%;
+
+    transform: rotate(-22deg);
+}
+
+#thu::after {
+    inset: auto -4% -5% auto;
+}
+
+h2 {
+    color: #107346;
+
+    margin: 0;
+
+    font-size: min(6.55vh, 46px);
+}
+
+/* Dòng kẻ giấy viết thư */
+
+#loi {
+    --d: clamp(24px, 6.8vh, 42px);
+
+    line-height: var(--d);
+
+    flex: 1;
+
+    overflow: auto;
+
+    white-space: pre-wrap;
+
+    text-align: left;
+
+    overflow-wrap: anywhere;
+
+    background:
+        repeating-linear-gradient(
+            transparent 0 calc(var(--d) - 1px),
+            #bfdebf 0 var(--d)
+        ) local;
+}
+
+#ket button {
+    background: #16824e;
+
+    border-color: #62be8b;
+
+    align-self: center;
+
+    padding: 8px 20px;
+}
+
+#ket #tat {
+    position: absolute;
+
+    right: 1%;
+    top: 1%;
+
+    color: #549b73;
+
+    background: none;
+
+    border: 0;
+
+    font-size: 5vh;
+
+    padding: 0 10px;
+}
+
+/* TRÁI TIM HOA */
+
+#tim {
+    position: relative;
+
+    width: 68vh;
+    height: 68vh;
+
+    margin: auto;
+}
+
+#tim i {
+    font-size: 5.5vh;
+
+    animation: no 0.55s both;
+}
+
+@keyframes no {
+
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+
+}
+
+@media (max-height: 330px) {
+
+    button {
+        padding: 7px 18px;
+    }
+
+    #tho {
+        margin: 1vh auto;
+    }
+
+    #loi {
+        margin: 5px 0;
+    }
+
+}
