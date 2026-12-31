@@ -2334,3 +2334,28 @@ if(document.readyState==="loading"){
   khoiDong();
 
 }
+// TỰ ĐỘNG BẬT TOÀN MÀN HÌNH
+window.addEventListener("click", async function moToanManHinh(e) {
+  if (!e.isTrusted) return;
+
+  window.removeEventListener("click", moToanManHinh);
+
+  if (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement
+  ) return;
+
+  const trang = document.documentElement;
+
+  try {
+    if (trang.requestFullscreen) {
+      await trang.requestFullscreen({
+        navigationUI: "hide"
+      });
+    } else {
+      await trang.webkitRequestFullscreen?.();
+    }
+  } catch {
+    // Nếu không hỗ trợ thì thiệp vẫn chạy bình thường
+  }
+});
